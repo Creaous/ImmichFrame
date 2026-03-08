@@ -5,6 +5,7 @@
 	import * as locale from 'date-fns/locale';
 	import { configStore } from '$lib/stores/config.store';
 	import { clientIdentifierStore } from '$lib/stores/persist.store';
+	import { burnInOffsetStore, burnInShiftStore } from '$lib/stores/burnin.store';
 
 	api.init();
 
@@ -29,6 +30,31 @@
         const firstId = weather.iconId.split(',')[0].trim();
         return firstId || null;
     });
+
+	// Corner: 0=top-left, 1=top-right, 2=bottom-right, 3=bottom-left
+	// Clock home position is 3 (bottom-left); rotate by burn-in offset
+	const clockCorner = $derived(() => (3 + $burnInOffsetStore) % 4);
+
+	function cornerPositionClass(corner: number): string {
+		if (corner === 0) return 'top-0 left-0';
+		if (corner === 1) return 'top-0 right-0';
+		if (corner === 2) return 'bottom-0 right-0';
+		return 'bottom-0 left-0';
+	}
+
+	function cornerRoundingClass(corner: number): string {
+		if (corner === 0) return 'rounded-br-2xl';
+		if (corner === 1) return 'rounded-bl-2xl';
+		if (corner === 2) return 'rounded-tl-2xl';
+		return 'rounded-tr-2xl';
+	}
+
+	function cornerGradientClass(corner: number): string {
+		const isLeft = corner === 0 || corner === 3;
+		return isLeft
+			? 'bg-gradient-to-r from-secondary from-0% pr-10'
+			: 'bg-gradient-to-l from-secondary from-0% pl-10';
+	}
 
 	onMount(() => {
 		const interval = setInterval(() => {
@@ -60,11 +86,12 @@
 
 <div
 	id="clock"
-	class="fixed bottom-0 left-0 z-10 text-center text-primary
-	{$configStore.style == 'solid' ? 'bg-secondary rounded-tr-2xl' : ''}
-	{$configStore.style == 'transition' ? 'bg-gradient-to-r from-secondary from-0% pr-10' : ''}
-	{$configStore.style == 'blur' ? 'backdrop-blur-lg rounded-tr-2xl' : ''}	
+	class="fixed {cornerPositionClass(clockCorner())} z-10 text-center text-primary
+	{$configStore.style == 'solid' ? 'bg-secondary ' + cornerRoundingClass(clockCorner()) : ''}
+	{$configStore.style == 'transition' ? cornerGradientClass(clockCorner()) : ''}
+	{$configStore.style == 'blur' ? 'backdrop-blur-lg ' + cornerRoundingClass(clockCorner()) : ''}	
 	drop-shadow-2xl p-3"
+	style="transform: translate({$burnInShiftStore.x}px, {$burnInShiftStore.y}px)"
 >
 	<p id="clockdate" class="mt-2 text-sm sm:text-sm md:text-md lg:text-xl font-thin text-shadow-sm">
 		{formattedDate()}

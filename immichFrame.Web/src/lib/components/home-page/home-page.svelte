@@ -15,6 +15,7 @@
 	import { page } from '$app/state';
 	import { ProgressBarLocation, ProgressBarStatus } from '../elements/progress-bar.types';
 	import { isImageAsset, isVideoAsset } from '$lib/constants/asset-type';
+	import { burnInOffsetStore, burnInShiftIndexStore } from '$lib/stores/burnin.store';
 
 	interface AssetsState {
 		assets: [string, api.AssetResponseDto, api.AlbumResponseDto[]][];
@@ -60,6 +61,7 @@
 
 	let unsubscribeRestart: () => void;
 	let unsubscribeStop: () => void;
+	let burnInTimer: number | undefined;
 
 	let cursorVisible = $state(true);
 	let timeoutId: number;
@@ -413,11 +415,25 @@
 			}
 		});
 
+		const burnInInterval = $configStore.antiBurnInInterval ?? 0;
+		const burnInMode = $configStore.antiBurnInMode ?? 'corner';
+		if (burnInInterval > 0) {
+			burnInOffsetStore.set(0);
+			burnInShiftIndexStore.set(0);
+			burnInTimer = setInterval(() => {
+				burnInOffsetStore.update((n: number) => (n + 1) % 4);
+				if (burnInMode === 'pixel') {
+					burnInShiftIndexStore.update((n: number) => n + 1);
+				}
+			}, burnInInterval * 1000);
+		}
+
 		getNextAssets();
 
 		return () => {
 			window.removeEventListener('mousemove', showCursor);
 			window.removeEventListener('click', showCursor);
+			if (burnInTimer) clearInterval(burnInTimer);
 		};
 	});
 

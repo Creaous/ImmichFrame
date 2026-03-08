@@ -4,6 +4,7 @@
 	import { format } from 'date-fns';
 	import { configStore } from '$lib/stores/config.store';
 	import { clientIdentifierStore } from '$lib/stores/persist.store';
+	import { burnInOffsetStore, burnInShiftStore } from '$lib/stores/burnin.store';
 
 	api.init();
 
@@ -46,12 +47,24 @@
 			});
 		}
 	}
+
+	// Corner: 0=top-left, 1=top-right, 2=bottom-right, 3=bottom-left
+	// Appointments home position is 1 (top-right); rotate by burn-in offset
+	const appointmentsCorner = $derived(() => (1 + $burnInOffsetStore) % 4);
+
+	function cornerPositionClass(corner: number): string {
+		if (corner === 0) return 'top-0 left-0';
+		if (corner === 1) return 'top-0 right-0';
+		if (corner === 2) return 'bottom-0 right-0';
+		return 'bottom-0 left-0';
+	}
 </script>
 
 {#if appointments}
 	<div
 		id="appointments"
-		class="fixed top-0 right-0 w-auto z-10 text-center text-primary m-5 max-w-[20%] hidden lg:block md:min-w-[10%]"
+		class="fixed {cornerPositionClass(appointmentsCorner())} w-auto z-10 text-center text-primary m-5 max-w-[20%] hidden lg:block md:min-w-[10%]"
+		style="transform: translate({$burnInShiftStore.x}px, {$burnInShiftStore.y}px)"
 	>
 		<!-- <div class="text-4xl mx-8 font-bold">Appointments</div> -->
 		<div class="">

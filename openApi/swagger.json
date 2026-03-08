@@ -7,9 +7,7 @@
   "paths": {
     "/api/Asset": {
       "get": {
-        "tags": [
-          "Asset"
-        ],
+        "tags": ["Asset"],
         "operationId": "GetAssets",
         "parameters": [
           {
@@ -56,9 +54,7 @@
     },
     "/api/Asset/{id}/AssetInfo": {
       "get": {
-        "tags": [
-          "Asset"
-        ],
+        "tags": ["Asset"],
         "operationId": "GetAssetInfo",
         "parameters": [
           {
@@ -105,9 +101,7 @@
     },
     "/api/Asset/{id}/AlbumInfo": {
       "get": {
-        "tags": [
-          "Asset"
-        ],
+        "tags": ["Asset"],
         "operationId": "GetAlbumInfo",
         "parameters": [
           {
@@ -163,9 +157,7 @@
     },
     "/api/Asset/{id}/Image": {
       "get": {
-        "tags": [
-          "Asset"
-        ],
+        "tags": ["Asset"],
         "operationId": "GetImage",
         "parameters": [
           {
@@ -210,9 +202,7 @@
     },
     "/api/Asset/{id}/Asset": {
       "get": {
-        "tags": [
-          "Asset"
-        ],
+        "tags": ["Asset"],
         "operationId": "GetAsset",
         "parameters": [
           {
@@ -275,9 +265,7 @@
     },
     "/api/Asset/RandomImageAndInfo": {
       "get": {
-        "tags": [
-          "Asset"
-        ],
+        "tags": ["Asset"],
         "operationId": "GetRandomImageAndInfo",
         "parameters": [
           {
@@ -305,9 +293,7 @@
     },
     "/api/Calendar": {
       "get": {
-        "tags": [
-          "Calendar"
-        ],
+        "tags": ["Calendar"],
         "operationId": "GetAppointments",
         "parameters": [
           {
@@ -354,9 +340,7 @@
     },
     "/api/Config": {
       "get": {
-        "tags": [
-          "Config"
-        ],
+        "tags": ["Config"],
         "operationId": "GetConfig",
         "parameters": [
           {
@@ -394,9 +378,7 @@
     },
     "/api/Config/Version": {
       "get": {
-        "tags": [
-          "Config"
-        ],
+        "tags": ["Config"],
         "operationId": "GetVersion",
         "responses": {
           "200": {
@@ -424,9 +406,7 @@
     },
     "/api/Weather": {
       "get": {
-        "tags": [
-          "Weather"
-        ],
+        "tags": ["Weather"],
         "operationId": "GetWeather",
         "parameters": [
           {
@@ -560,10 +540,7 @@
         "additionalProperties": false
       },
       "AlbumUserResponseDto": {
-        "required": [
-          "role",
-          "user"
-        ],
+        "required": ["role", "user"],
         "type": "object",
         "properties": {
           "role": {
@@ -583,17 +560,12 @@
         "additionalProperties": false
       },
       "AlbumUserRole": {
-        "enum": [
-          0,
-          1
-        ],
+        "enum": [0, 1],
         "type": "integer",
         "format": "int32"
       },
       "AssetFaceWithoutPersonResponseDto": {
-        "required": [
-          "id"
-        ],
+        "required": ["id"],
         "type": "object",
         "properties": {
           "boundingBoxX1": {
@@ -638,10 +610,7 @@
         "additionalProperties": false
       },
       "AssetOrder": {
-        "enum": [
-          0,
-          1
-        ],
+        "enum": [0, 1],
         "type": "integer",
         "format": "int32"
       },
@@ -796,10 +765,7 @@
         "additionalProperties": false
       },
       "AssetStackResponseDto": {
-        "required": [
-          "id",
-          "primaryAssetId"
-        ],
+        "required": ["id", "primaryAssetId"],
         "type": "object",
         "properties": {
           "assetCount": {
@@ -823,22 +789,12 @@
         "additionalProperties": false
       },
       "AssetTypeEnum": {
-        "enum": [
-          0,
-          1,
-          2,
-          3
-        ],
+        "enum": [0, 1, 2, 3],
         "type": "integer",
         "format": "int32"
       },
       "AssetVisibility": {
-        "enum": [
-          0,
-          1,
-          2,
-          3
-        ],
+        "enum": [0, 1, 2, 3],
         "type": "integer",
         "format": "int32"
       },
@@ -940,6 +896,14 @@
             "nullable": true
           },
           "language": {
+            "type": "string",
+            "nullable": true
+          },
+          "antiBurnInInterval": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "antiBurnInMode": {
             "type": "string",
             "nullable": true
           }
@@ -1147,12 +1111,7 @@
         "additionalProperties": false
       },
       "PersonWithFacesResponseDto": {
-        "required": [
-          "faces",
-          "id",
-          "name",
-          "thumbnailPath"
-        ],
+        "required": ["faces", "id", "name", "thumbnailPath"],
         "type": "object",
         "properties": {
           "birthDate": {
@@ -1202,22 +1161,12 @@
         "additionalProperties": false
       },
       "SourceType": {
-        "enum": [
-          0,
-          1,
-          2
-        ],
+        "enum": [0, 1, 2],
         "type": "integer",
         "format": "int32"
       },
       "TagResponseDto": {
-        "required": [
-          "createdAt",
-          "id",
-          "name",
-          "updatedAt",
-          "value"
-        ],
+        "required": ["createdAt", "id", "name", "updatedAt", "value"],
         "type": "object",
         "properties": {
           "color": {
@@ -1256,18 +1205,7 @@
         "additionalProperties": false
       },
       "UserAvatarColor": {
-        "enum": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9
-        ],
+        "enum": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
         "type": "integer",
         "format": "int32"
       },

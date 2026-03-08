@@ -65,6 +65,8 @@ public class GeneralSettings : IGeneralSettings, IConfigSettable
     public bool PlayAudio { get; set; } = false;
     public string Layout { get; set; } = "splitview";
     public int RenewImagesDuration { get; set; } = 30;
+    public int AntiBurnInInterval { get; set; } = 0;
+    public string AntiBurnInMode { get; set; } = "corner";
     public List<string> Webcalendars { get; set; } = new();
     public int RefreshAlbumPeopleInterval { get; set; } = 12;
     public string? WeatherApiKey { get; set; } = string.Empty;

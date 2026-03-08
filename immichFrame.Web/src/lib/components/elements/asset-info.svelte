@@ -3,6 +3,7 @@
 	import { format } from 'date-fns';
 	import * as locale from 'date-fns/locale';
 	import { configStore } from '$lib/stores/config.store';
+	import { burnInOffsetStore, burnInShiftStore } from '$lib/stores/burnin.store';
 	import Icon from './icon.svelte';
 	import { mdiCalendar, mdiMapMarker, mdiAccount, mdiText, mdiImageAlbum, mdiTag } from '@mdi/js';
 
@@ -68,15 +69,45 @@
 	);
 	let availablePeople = $derived(asset.people?.filter((x) => x.name));
 	let availableTags = $derived(asset.tags?.filter((x) => x.name));
+
+	// Corner: 0=top-left, 1=top-right, 2=bottom-right, 3=bottom-left
+	// AssetInfo home position is 2 (bottom-right); rotate by burn-in offset
+	const infoCorner = $derived(() => (2 + $burnInOffsetStore) % 4);
+
+	function cornerPositionClass(corner: number): string {
+		if (corner === 0) return 'top-0 left-0';
+		if (corner === 1) return 'top-0 right-0';
+		if (corner === 2) return 'bottom-0 right-0';
+		return 'bottom-0 left-0';
+	}
+
+	function cornerRoundingClass(corner: number): string {
+		if (corner === 0) return 'rounded-br-2xl';
+		if (corner === 1) return 'rounded-bl-2xl';
+		if (corner === 2) return 'rounded-tl-2xl';
+		return 'rounded-tr-2xl';
+	}
+
+	function cornerGradientClass(corner: number): string {
+		const isLeft = corner === 0 || corner === 3;
+		return isLeft
+			? 'bg-gradient-to-r from-secondary from-0% pr-10'
+			: 'bg-gradient-to-l from-secondary from-0% pl-10';
+	}
+
+	function cornerTextAlignClass(corner: number): string {
+		return corner === 0 || corner === 3 ? 'text-left' : 'text-right';
+	}
 </script>
 
 {#if showPhotoDate || showLocation || showImageDesc || showPeopleDesc || showTagsDesc || showAlbumName}
 	<div
 		id="imageinfo"
-		class="immichframe_image_metadata absolute bottom-0 right-0 z-100 text-primary p-1 text-right
-		{$configStore.style == 'solid' ? 'bg-secondary rounded-tl-2xl' : ''}
-		{$configStore.style == 'transition' ? 'bg-gradient-to-l from-secondary from-0% pl-10' : ''}
-		{$configStore.style == 'blur' ? 'backdrop-blur-lg rounded-tl-2xl' : ''}	"
+		class="immichframe_image_metadata absolute {cornerPositionClass(infoCorner())} z-100 text-primary p-1 {cornerTextAlignClass(infoCorner())}
+		{$configStore.style == 'solid' ? 'bg-secondary ' + cornerRoundingClass(infoCorner()) : ''}
+		{$configStore.style == 'transition' ? cornerGradientClass(infoCorner()) : ''}
+		{$configStore.style == 'blur' ? 'backdrop-blur-lg ' + cornerRoundingClass(infoCorner()) : ''}	"
+		style="transform: translate({$burnInShiftStore.x}px, {$burnInShiftStore.y}px)"
 	>
 		{#if showPhotoDate && formattedDate}
 			<p id="photodate" class="info-item">

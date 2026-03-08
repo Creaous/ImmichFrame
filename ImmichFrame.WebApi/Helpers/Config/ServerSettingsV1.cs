@@ -56,6 +56,8 @@ public class ServerSettingsV1 : IConfigSettable
     public bool ImageFill { get; set; } = false;
     public bool PlayAudio { get; set; } = false;
     public string Layout { get; set; } = "splitview";
+    public int AntiBurnInInterval { get; set; } = 0;
+    public string AntiBurnInMode { get; set; } = "corner";
 }
 
 /// <summary>
@@ -135,6 +137,8 @@ public class ServerSettingsV1Adapter(ServerSettingsV1 _delegate) : IServerSettin
         public bool PlayAudio => _delegate.PlayAudio;
         public string Layout => _delegate.Layout;
         public string Language => _delegate.Language;
+        public int AntiBurnInInterval => _delegate.AntiBurnInInterval;
+        public string AntiBurnInMode => _delegate.AntiBurnInMode;
 
         public void Validate() { }
     }

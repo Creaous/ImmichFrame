@@ -66,6 +66,8 @@
         public bool PlayAudio { get; }
         public string Layout { get; }
         public string Language { get; }
+        public int AntiBurnInInterval { get; }
+        public string AntiBurnInMode { get; }
 
         public void Validate();
     }
